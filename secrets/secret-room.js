@@ -12,11 +12,14 @@ let clicks = 0;
 // Mysterious dialogue
 
 const messages = [
-    "Oh? You want to open it?",
-    "Are you sure?",
-    "You're quite curious, aren't you?",
-    "Alright... just don't tell anyone.",
-    "It's yours now. ♡"
+    "Open it?",
+    "You sure?",
+    "Wow, kinda greedy, huh?",
+    "Pretty messed up honestly. What if it belongs to someone else?",
+    "Do you ever think about anyone but yourself?",
+    "Jesus christ man, look at yourself.",
+    "Piggy want present slop, oink oink."
+    "Well, whatever, here you go I guess. ♡"
 ];
 
 // Listen for clicks
@@ -29,7 +32,7 @@ gift.addEventListener("click", () => {
         message.textContent = messages[clicks - 1];
     }
 
-    // Unlock secret content
+    // Unlock secret
 
     if (clicks === 5) {
 
@@ -43,7 +46,7 @@ gift.addEventListener("click", () => {
 
     if (clicks > 5) {
         message.textContent =
-            "There's nothing else inside... or is there?";
+            "I hope you're excited for... Nothing!";
     }
 
 });
