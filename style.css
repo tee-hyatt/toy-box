@@ -1,0 +1,497 @@
+
+/* Color palette */
+:root {
+    --background: #f5cbdc;
+    --box-color: #fff8fa;
+    --border-color: #e4a5bf;
+    --text-color: #a35b79;
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Full-screen background */
+body {
+    min-height: 100dvh;
+    background-color: var(--background);
+    color: var(--text-color);
+    font-family: Georgia, serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px;
+    overflow-x: hidden;
+}
+
+/* Main container */
+.toybox {
+    width: 500px;
+    max-width: 100%;
+}
+
+/* Scrolling text */
+.scrolling-text {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.scrolling-text span {
+    display: inline-block;
+    padding-left: 100%;
+    animation: scroll-text 12s linear infinite;
+}
+
+@keyframes scroll-text {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+/* Centered welcome box */
+.welcome-box {
+    position: relative;
+    background-color: var(--box-color);
+    border: 2px solid var(--border-color);
+    border-radius: 35px;
+    padding: 55px 35px;
+    text-align: center;
+
+    box-shadow: 0 6px 0 #eab5ca;
+}
+
+/* Text styling */
+h1 {
+    font-size: 38px;
+    font-weight: normal;
+    margin: 15px 0 20px;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.decoration {
+    font-size: 16px;
+    letter-spacing: 4px;
+}
+
+/* Decorative character images */
+.character {
+    position: absolute;
+    width: 100px;
+    height: auto;
+    pointer-events: none;
+}
+
+/* Character positions */
+.top-left {
+    top: -45px;
+    left: -35px;
+    transform: rotate(-10deg);
+}
+
+.bottom-left {
+    bottom: -30px;
+    left: -35px;
+}
+
+.bottom-left-two {
+    bottom: -35px;
+    left: 35px;
+}
+
+.bottom-right {
+    bottom: -30px;
+    right: -35px;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    .welcome-box {
+        padding: 40px 20px;
+    }
+
+    .character {
+        width: 65px;
+    }
+
+    .top-left {
+        top: -25px;
+        left: -20px;
+    }
+
+    .bottom-left {
+        left: -20px;
+    }
+
+    .bottom-left-two {
+        left: 25px;
+    }
+
+    .bottom-right {
+        right: -20px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    p {
+        font-size: 15px;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .scrolling-text span {
+        animation: none;
+        padding-left: 0;
+        white-space: normal;
+    }
+}
+
+
+/* =========================
+   Navigation
+   ========================= */
+
+.navigation {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 45px;
+}
+
+.navigation a {
+    text-decoration: none;
+    color: var(--text-color);
+    background-color: var(--box-color);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 8px 14px;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.navigation a:hover {
+    background-color: var(--text-color);
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* =========================
+   Shared page styling
+   ========================= */
+
+.wide-page {
+    width: 850px;
+}
+
+a {
+    color: var(--text-color);
+}
+
+.small-text {
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+/* =========================
+   Buttons
+   ========================= */
+
+.cute-button {
+    display: inline-block;
+    background-color: var(--box-color);
+    color: var(--text-color);
+    border: 2px solid var(--border-color);
+    border-radius: 30px;
+    padding: 12px 24px;
+    font-family: inherit;
+    font-size: 17px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+    box-shadow: 0 4px 0 var(--border-color);
+}
+
+.cute-button:hover {
+    background-color: #f9e1eb;
+    transform: translateY(-3px);
+}
+
+.cute-button:active {
+    transform: translateY(3px);
+    box-shadow: none;
+}
+
+/* =========================
+   Contact page
+   ========================= */
+
+.contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.contact-links a {
+    text-decoration: none;
+}
+
+.contact-links a:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   Art gallery
+   ========================= */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(180px, 1fr)
+    );
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.gallery figure {
+    background-color: #fae7ef;
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    padding: 10px;
+}
+
+.gallery img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: 0.3s ease;
+}
+
+.gallery img:hover {
+    opacity: 0.85;
+}
+
+.gallery figcaption {
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+/* =========================
+   GitHub projects
+   ========================= */
+
+.project-list {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(220px, 1fr)
+    );
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.project-card {
+    background-color: #fae7ef;
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 20px;
+    text-align: left;
+}
+
+.project-card h2 {
+    font-size: 21px;
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+.project-card p {
+    font-size: 14px;
+}
+
+.project-card a {
+    display: block;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.tag {
+    display: inline-block;
+    background-color: var(--box-color);
+    border-radius: 12px;
+    padding: 5px 9px;
+    margin: 3px;
+    font-size: 11px;
+}
+
+/* =========================
+   Surprise page
+   ========================= */
+
+.surprise-page {
+    position: relative;
+    width: 100%;
+    min-height: calc(100dvh - 80px);
+    display: grid;
+    place-items: center;
+}
+
+#surprise-button {
+    font-size: 24px;
+    padding: 18px 35px;
+}
+
+#surprise-content {
+    position: absolute;
+    bottom: calc(50% + 65px);
+    width: 100%;
+    text-align: center;
+    font-size: 28px;
+}
+
+.return-home {
+    position: absolute;
+    bottom: 0;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.return-home:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   Mobile adjustments
+   ========================= */
+
+@media (max-width: 600px) {
+
+    .navigation {
+        gap: 6px;
+    }
+
+    .navigation a {
+        font-size: 12px;
+        padding: 7px 10px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .project-list {
+        grid-template-columns: 1fr;
+    }
+
+    #surprise-content {
+        font-size: 20px;
+    }
+}
+
+
+/* Interactive characters */
+
+.character {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    pointer-events: auto;
+    z-index: 10;
+    transition: transform 0.2s ease;
+}
+
+.character img {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+}
+
+.character:hover {
+    transform: translateY(-8px) rotate(-5deg);
+}
+
+.character:active {
+    transform: scale(0.9);
+}
+
+.character:focus-visible {
+    outline: 2px dashed var(--text-color);
+    outline-offset: 5px;
+}
+
+/* Speech bubble */
+
+#speech-bubble {
+    display: none;
+    position: absolute;
+    top: -65px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: max-content;
+    max-width: 90%;
+    padding: 12px 18px;
+
+    background: white;
+    border: 2px solid var(--border-color);
+    border-radius: 18px;
+
+    font-size: 14px;
+    color: var(--text-color);
+    z-index: 20;
+
+    box-shadow: 0 4px 0 #eab5ca;
+}
+
+/* Speech bubble tail */
+
+#speech-bubble::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+
+    width: 12px;
+    height: 12px;
+
+    background: white;
+    border-right: 2px solid var(--border-color);
+    border-bottom: 2px solid var(--border-color);
+
+    transform: translateX(-50%) rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .character {
+        transition: none;
+    }
+
+    .character:hover,
+    .character:active {
+        transform: none;
+    }
+}
+
